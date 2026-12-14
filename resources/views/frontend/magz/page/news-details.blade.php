@@ -67,7 +67,6 @@
                 <ul class="jtv-details-meta">
                     <li><i class="fa-regular fa-user"></i> {{ $post->user->name ?? 'জাগরনী টিভি ডেস্ক' }}</li>
                     <li><i class="fa-regular fa-calendar"></i> {{ $post->created_at->locale(app()->getLocale())->isoFormat('LL') }}</li>
-                    <li><i class="fa-regular fa-eye"></i> {{ $viewsLabel }} বার দেখা হয়েছে</li>
                 </ul>
 
                 @if(in_array($post->post_type, ['page', 'post']))

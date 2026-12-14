@@ -158,7 +158,6 @@
                                     <p>{{ \Illuminate\Support\Str::limit(trim(html_entity_decode(strip_tags($post->post_summary ?: $post->post_content), ENT_QUOTES | ENT_HTML5, 'UTF-8')), 220) }}</p>
                                     <div class="jtv-s-meta">
                                         <span><i class="fa-regular fa-calendar"></i>{{ $post->created_at->locale($locale)->isoFormat('LL') }}</span>
-                                        <span><i class="fa-regular fa-eye"></i>{{ $views($post) }}</span>
                                     </div>
                                 </div>
                             </article>

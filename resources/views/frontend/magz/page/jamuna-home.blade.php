@@ -1,6 +1,7 @@
 @extends('frontend.magz.index')
 
 @inject('postHelper', 'App\Helpers\PostHelper')
+@inject('dateHelper', 'App\Helpers\DateHelper')
 
 @push('styles')
 <style>
@@ -3982,8 +3983,7 @@
                     <div class="jtv-home-lead-body">
                         <p>{{ $leadSummary }}</p>
                         <div class="jtv-home-meta">
-                            <span><i class="fa-regular fa-clock"></i>{{ $lead->created_at->locale(app()->getLocale())->diffForHumans() }}</span>
-                            <span><i class="fa-regular fa-eye"></i>{{ number_format((int) ($lead->post_hits ?: 5800) / 1000, 1) }}K</span>
+                            <span><i class="fa-regular fa-clock"></i>{{ $dateHelper::bnAgo($lead->created_at) }}</span>
                             <span><i class="fa-solid fa-share-nodes"></i>শেয়ার</span>
                         </div>
                     </div>
@@ -3998,8 +3998,7 @@
                                 <h3><a href="{{ $postHelper::getUriPost($post) }}">{{ $post->post_title }}</a></h3>
                                 <div class="jtv-home-stack-submeta">
                                     <span>{{ optional($post->categories->first())->name ?: 'সর্বশেষ' }}</span>
-                                    <span><i class="fa-regular fa-clock"></i>{{ $post->created_at->locale(app()->getLocale())->diffForHumans() }}</span>
-                                    <span><i class="fa-regular fa-eye"></i>{{ number_format((int) ($post->post_hits ?: 4200) / 1000, 1) }}K</span>
+                                    <span><i class="fa-regular fa-clock"></i>{{ $dateHelper::bnAgo($post->created_at) }}</span>
                                 </div>
                             </div>
                         </article>
@@ -4018,7 +4017,7 @@
                         @foreach($latestPosts as $post)
                             <article class="jtv-home-latest-item">
                                 <h3><a href="{{ $postHelper::getUriPost($post) }}">{{ $post->post_title }}</a></h3>
-                                <p><i class="fa-regular fa-clock"></i>{{ $post->created_at->locale(app()->getLocale())->diffForHumans() }}</p>
+                                <p><i class="fa-regular fa-clock"></i>{{ $dateHelper::bnAgo($post->created_at) }}</p>
                             </article>
                         @endforeach
                     </div>
@@ -4027,7 +4026,6 @@
                         @foreach($readPosts as $post)
                             <article class="jtv-home-latest-item">
                                 <h3><a href="{{ $postHelper::getUriPost($post) }}">{{ $post->post_title }}</a></h3>
-                                <p><i class="fa-regular fa-eye"></i>{{ number_format((int) ($post->post_hits ?: 6100) / 1000, 1) }}K পাঠ</p>
                             </article>
                         @endforeach
                     </div>
@@ -4067,7 +4065,7 @@
                                         </a>
                                     </figure>
                                     <h3><a href="{{ $postHelper::getUriPost($categoryPost) }}">{{ $categoryPost->post_title }}</a></h3>
-                                    <p><i class="fa-regular fa-clock"></i>{{ $categoryPost->created_at->locale(app()->getLocale())->diffForHumans() }} <span>•</span> <i class="fa-regular fa-eye"></i>{{ number_format((int) ($categoryPost->post_hits ?: 3200) / 1000, 1) }}K</p>
+                                    <p><i class="fa-regular fa-clock"></i>{{ $dateHelper::bnAgo($categoryPost->created_at) }}</p>
                                 </article>
                             @endforeach
                         </div>
@@ -4168,9 +4166,7 @@
                             </figure>
                             <h3><a href="{{ $postHelper::getUriPost($post) }}">{{ $post->post_title }}</a></h3>
                             <div class="jtv-reference-news-meta">
-                                <i class="fa-regular fa-clock"></i>{{ $post->created_at->locale(app()->getLocale())->diffForHumans() }}
-                                <span>•</span>
-                                <i class="fa-regular fa-eye"></i>{{ number_format((int) ($post->post_hits ?: 3200) / 1000, 1) }}K
+                                <i class="fa-regular fa-clock"></i>{{ $dateHelper::bnAgo($post->created_at) }}
                             </div>
                         </article>
                     @endforeach
@@ -4222,8 +4218,7 @@
                                 <h3><a href="{{ $postHelper::getUriPost($sideVideo) }}">{{ $sideVideo->post_title }}</a></h3>
                                 <p>{{ \Illuminate\Support\Str::limit(strip_tags($sideVideo->post_excerpt ?: 'জাগরণী টিভির সর্বশেষ সংবাদ ও প্রতিবেদন দেখুন।'), 85) }}</p>
                                 <div class="jtv-live-tv-meta">
-                                    <span><i class="fa-regular fa-clock"></i>{{ $sideVideo->created_at->locale(app()->getLocale())->diffForHumans() }}</span>
-                                    <span><i class="fa-regular fa-eye"></i>{{ number_format((int) ($sideVideo->post_hits ?: 4800) / 1000, 1) }}K</span>
+                                    <span><i class="fa-regular fa-clock"></i>{{ $dateHelper::bnAgo($sideVideo->created_at) }}</span>
                                 </div>
                             </div>
                             <a class="jtv-live-tv-side-arrow" href="{{ $postHelper::getUriPost($sideVideo) }}" aria-label="প্রতিবেদন দেখুন"><i class="fa-solid fa-arrow-right"></i></a>
@@ -4261,7 +4256,7 @@
                                         <a href="{{ $postHelper::getUriPost($video) }}"><img src="{{ $postHelper::showThumbnail($video, 220) }}" alt="{{ $video->post_title }}"></a>
                                         <div>
                                             <h4><a href="{{ $postHelper::getUriPost($video) }}">{{ $video->post_title }}</a></h4>
-                                            <p><i class="fa-regular fa-clock"></i>{{ $video->created_at->locale(app()->getLocale())->diffForHumans() }} • <i class="fa-regular fa-eye"></i>{{ number_format((int) ($video->post_hits ?: 4800) / 1000, 1) }}K</p>
+                                            <p><i class="fa-regular fa-clock"></i>{{ $dateHelper::bnAgo($video->created_at) }}</p>
                                         </div>
                                     </article>
                                 @endforeach

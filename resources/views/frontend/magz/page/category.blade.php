@@ -274,7 +274,6 @@
                                 <h2><a href="{{ $postHelper->getUriPost($leadPost) }}">{{ $leadPost->post_title }}</a></h2>
                                 <div class="jtv-cat-meta jtv-cat-lead-meta">
                                     <span><i class="fa-regular fa-calendar"></i>{{ $leadPost->created_at->locale($locale)->isoFormat('LL') }}</span>
-                                    <span><i class="fa-regular fa-eye"></i>{{ $views($leadPost) }}</span>
                                 </div>
                                 @php $leadText = trim(html_entity_decode(strip_tags($leadPost->post_content), ENT_QUOTES | ENT_HTML5, 'UTF-8')); @endphp
                                 <div class="jtv-cat-lead-text">
@@ -297,7 +296,6 @@
                                         <p class="jtv-cat-card-excerpt">{{ \Illuminate\Support\Str::limit(html_entity_decode(strip_tags($item->post_content), ENT_QUOTES | ENT_HTML5, 'UTF-8'), 130) }}</p>
                                         <div class="jtv-cat-meta">
                                             <span><i class="fa-regular fa-calendar"></i>{{ $item->created_at->locale($locale)->isoFormat('LL') }}</span>
-                                            <span><i class="fa-regular fa-eye"></i>{{ $views($item) }}</span>
                                         </div>
                                     </div>
                                 </article>
