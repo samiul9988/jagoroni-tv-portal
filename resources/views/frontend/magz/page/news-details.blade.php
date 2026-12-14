@@ -807,6 +807,16 @@
             flex-direction: column;
         }
 
+        /* Read the article first on mobile/tablet; both "latest news" and
+           the ad sidebars follow below it instead of before. */
+        body.skin-magz .jtv-details-layout > .jtv-details-content {
+            order: 1;
+        }
+
+        body.skin-magz .jtv-details-layout > .jtv-details-sidebar {
+            order: 2;
+        }
+
         body.skin-magz .jtv-details-sidebar {
             width: 100%;
             display: flex;
